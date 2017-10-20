@@ -1,6 +1,5 @@
 # Window
 
-## Methods
 ### **draw_bmp(string filename, int x, int y, int width, int height)**  
 Draws a bmp file with the specified width and height. Top left point of image will be at (x,y).  
 Example:
