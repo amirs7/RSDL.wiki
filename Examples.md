@@ -121,3 +121,88 @@ We call delay constant **tick**.
 8.2. Then we check if the event's type is _KEY_PRESS_ or not:
 
         if(e.type() == KEY_PRESS) 
+8.3. If a key has been pressed, depending on the pressed key, we have to add or remove a character from _inputString_ variable
+
+    if(event.type() == KEY_PRESS)
+	{
+	  if(event.pressedKey() == BACK_SPACE)
+          erase_char(inputString);
+	  else if(event.pressedKey() == RETURN)
+	     break;
+	  else
+          add_char(inputString, event.pressedKey());
+	}
+9. Define _add_char_ as follows:  
+
+       void add_char(string& inputString, char c)
+        {
+          if(inputString.size() < 10)
+           inputString+= c;
+        }
+
+10. _erase_last_char_ define as follows:  
+
+        if(inputString.size() > 0)
+          inputString.erase(inputString.size()-1);
+
+11. Now we implement _draw_in_window_ function:  
+
+        void draw_in_window(window& win, string inputStringWithCursor, Square square)
+
+11.1. First we have to draw the background:
+        
+       win.draw_bg("examples/assets/background.jpg",0,0);
+
+11.2. Then we draw the square using _draw_rect_ method:
+
+       win.draw_png("examples/assets/square.png", square.x, square.y, square.width, square.height,45);
+
+11.3. Next we draw the input placeholder and string:
+      
+       win.fill_rect(100, 100, 400 - 1, 50 - 1, RED);
+       win.show_text(inputStringWithCursor, 100, 100, WHITE, "examples/assets/FreeSans.ttf",30);
+
+11.4 Finally we call _update_screen_, and _clear_ methods: 
+(Note that you only need to call _clear_ when string you pass to _show_text_ is changing)
+
+         void draw_in_window(window& win, string inputStringWithCursor, Square square)
+         {
+          win.draw_bg("examples/assets/background.jpg",0,0);
+          win.draw_png("examples/assets/square.png", square.x, square.y, square.width, square.height,45);
+          win.fill_rect(100, 100, 400 - 1, 50 - 1, RED);
+          win.show_text(inputStringWithCursor, 100, 100, WHITE, "examples/assets/FreeSans.ttf",30);
+          win.update_screen();
+          win.clear();
+        }
+
+12. Finally _get_input_ look like this:
+
+        string get_input(window& win)
+        {
+	     string inputString = "";
+         const int tickDuration = 10;
+         Square square;
+         square.x = 50;
+         square.y = 60;
+         square.v_x = 1;
+         square.v_y = -1;
+         square.width = 40;
+         square.height = 40;
+         while(true)
+         {
+              Event event = win.pollForEvent();
+              if(event.type() == KEY_PRESS)
+	      {
+         	  if(event.pressedKey() == BACK_SPACE)
+                    erase_char(inputString);
+         	  else if(event.pressedKey() == RETURN)
+	          break;
+        	  else
+                 add_char(inputString, event.pressedKey());
+	     }
+          move_square(square);
+          draw_in_window(win, inputString, square);
+          Delay(tickDuration);
+         }
+         return inputString;
+        }
