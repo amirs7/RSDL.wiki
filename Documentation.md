@@ -24,3 +24,40 @@ Shows the _input_ string at (x,y) with specified color, font and size.
 Example:
 
       win.show_text("Hello", 100, 100, RED, "FreeSans.ttf", 14);
+
+* **draw_bg(string input, int x, int y)**  
+Draws background with image file form the (x,y) point
+Example:
+
+      win.draw_bg("background.jpg", 100, 100);
+
+* **draw_point(int x, int y, RGB color)**  
+Draws a point at (x,y) point with specified color.
+Example:
+
+      win.draw_point(100, 100, BLUE);
+
+* **draw_line(int x1, int y1, int x2, int y2, RGB color)**  
+Draws a line from point (x1,y1) to (x2,y2) with specified color.
+Example:
+
+      win.draw_line(0, 0, 100, 100, RED);
+
+* **draw_rect(int x, int y, int width, int height, RGB color)**  
+Draws a rectangle from point (x,y) with specified width, height, color.
+Example:
+
+      win.rect(100, 100, 50, 100, BLUE);
+
+* **update_screen()**  
+Updates the window to the drawings.(call this method after all of your calls to draw methods to update the screen) 
+Example:
+
+      win.update_screen();
+
+* **clear()**  
+Clears the entire screen.
+Example:
+
+      win.clear();
+
