@@ -69,16 +69,20 @@ Returns the last event happened in window
 # Event
 Event objects are returned by window _pollForEvent_ method. You can get event data or event type from event.
 
-* **type()**  
+### **type()**  
 Returns type of event.  
 It can be one the following types:  
-    * 
+    , **LCLICK**, **RCLICK**, **LRELEASE**, **RRELEASE**, **MMOTION**,**KEY_PRESS**
+
+* **NA**: Returned when no event has been happened in window.
+* **NA**: Returned when no event has been happened in window.
+* **NA**: Returned when no event has been happened in window.
 
       int mouse_x_location;
       if(event.type() == LCLICK )
          mouse_x_location = event.mouseX();
 
-* **mouseX()**  
+### **mouseX()**  
 Returns the recent mouse horizontal location in window.  
 Returns -1 if event is a keyboard key press.
 
