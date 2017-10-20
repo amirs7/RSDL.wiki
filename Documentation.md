@@ -61,3 +61,27 @@ Example:
 
       win.clear();
 
+* **pollForEvent()**  
+Returns the last event happened in window
+
+      Event event = win.pollForEvent();
+
+# Event
+Event objects are returned by window _pollForEvent_ method. You can get event data or event type from event.
+
+* **type()**  
+Returns type of event.  
+It can be one the following types:  
+    * 
+
+      int mouse_x_location;
+      if(event.type() == LCLICK )
+         mouse_x_location = event.mouseX();
+
+* **mouseX()**  
+Returns the recent mouse horizontal location in window.  
+Returns -1 if event is a keyboard key press.
+
+      int mouse_x_location;
+      if(event.type() == LCLICK )
+         mouse_x_location = event.mouseX();
