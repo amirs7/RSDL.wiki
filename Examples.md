@@ -1,6 +1,7 @@
 # Text Input
 
-In this tutorial you implement a text input with dynamic background using RSDL library.
+In this tutorial you implement a text input with dynamic background using RSDL library.  
+[The code](https://github.com/amirs7/RSDL/blob/master/examples/textInput.cpp) for this example is at _examples/textInput.cpp_.
 
 
 ### Steps:
