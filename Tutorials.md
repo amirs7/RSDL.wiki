@@ -1,6 +1,6 @@
 # Compile RSDL Library
 
-RSDL library contains two files: `rsdl.hpp` and `rsdl.cpp`.
+RSDL library contains two files: [`rsdl.hpp`](https://github.com/amirs7/RSDL/blob/master/src/rsdl.hpp) and [`rsdl.cpp`](https://github.com/amirs7/RSDL/blob/master/src/rsdl.cpp).
 In order to use this library you have to compile `rsdl.cpp` and include `rsdl.hpp` in your codes.
 
 ## Mac OS users
