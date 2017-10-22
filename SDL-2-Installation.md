@@ -14,7 +14,7 @@ In order to use RSDL you have to install SDL2 library on your system.
 
 ### Alternative Method
 
-1. Install SDL2 library using _brew_
+1. Install SDL2 library using [_Homebrew_](https://brew.sh)
 
        brew install sdl2
 
