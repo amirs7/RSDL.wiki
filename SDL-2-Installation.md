@@ -16,15 +16,15 @@ In order to use RSDL you have to install SDL2 library on your system.
 
 1. Install SDL2 library using _brew_
 
-    brew install sdl2
+       brew install sdl2
 
 2. Install SDL2 Image library
 
-    brew install sdl2_image
+       brew install sdl2_image
 
 3. Install SDL2 TTF library 
 
-    brew install sdl2_ttf
+       brew install sdl2_ttf
 
 
 ## Linux users:
