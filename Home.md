@@ -1,1 +1,1 @@
-RSDL Library Documentations and Tutorials
+This wiki is outdated. Updated version can be found [here](https://github.com/UTAP/RSDL/wiki)
