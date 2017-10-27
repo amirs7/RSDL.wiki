@@ -1,15 +1,14 @@
 # Text Input
 
 In this tutorial you implement a text input with dynamic background using RSDL library.
-[The code](https://github.com/amirs7/RSDL/blob/master/examples/textInput.cpp) for this example is at _examples/textInput.cpp_.
+[The code](https://github.com/amirs7/RSDL/blob/master/examples/textInput.cpp) for this example is in _examples/textInput.cpp_.
 
 
 ### Steps:
-1. At first create a window with window constructor:
+1. At first, create a window with window constructor:
 
        window win(WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_TITLE);
-2. Now write a `run_input_capture_window` function to get user input and draw background and then returns the input. We pass window to this function and print the input text in output.  
-So the main will look like this:
+2. Now write a function named run_input_capture_window to get user input and draw the background and then return the input. We pass the window to this function and print the input text in the output. So the main will look like this:
 
        int main()
        {
@@ -21,7 +20,7 @@ So the main will look like this:
          cout<<input_string<<endl;
        }
 
-3. Now declare a struct which contains square details:
+3. Now declare a struct containing square details:  
 
        struct Square
        {
@@ -30,7 +29,7 @@ So the main will look like this:
          int width,height;
        };
 
-4. Next we implement `run_input_capture_window` function
+4. Next, we implement the run_input_capture_window function
 
        string run_input_capture_window(window& win, string& input_string)
        {
@@ -51,7 +50,7 @@ So the main will look like this:
 
 
 
-* At first we created a square with `create_square` function which returns a _Square_ struct:  
+* At first, we created a square with `create_square` function which returns a _Square_ struct:  
 
       Square create_square(int x, int y, int v_x, int v_y, int width, int height) {
         Square square;
@@ -65,21 +64,20 @@ So the main will look like this:
       }
 
 * Then we assume that there is a `move_square` function which moves the square in the window.  
-After that we try to draw the square, background and string in window:
+Then we try to draw the square, background and string in window:
   * At first we clear the window:  
 
         win.clear();
-  * Then we use `draw_square` and `draw_string` functions to draw them in window.
+  * Then we use `draw_square` and `draw_string` functions to draw them in the window.
 
         draw_square(win, square);
         draw_string(win, prepare_output_text(input_string));  
-  * Then we update the window using _update_screen_ method:
+  * Then we update the window using the _update_screen_ method:
 
           win.update_screen();
 
 
-* But this will move and draw the square once, so we add an infinite loop to do it continuously. So there should be a `quit_flag` to indicate when we have to break the loop.
-Also we call  `process_rsdl_input` function to handle user input.
+* But this will move and draw the square once, so we add an infinite loop to do it continuously. As a result, there should be a quit_flag to indicate when we have to break the loop. Also, we call the process_rsdl_input function to handle the user input. 
     void run_input_capture_window(window& win, string& input_string)
     {
       Square square = create_square(50, 60, 1, -1, 40, 40);
@@ -103,8 +101,8 @@ Also we call  `process_rsdl_input` function to handle user input.
         Delay(TICK_DURATION);
       }
     }
-* Next, to have a control on drawings and window updates, we add a constant delay with `Delay` function.
-We call delay constant **tick**.
+* Next, to have a control on drawings and window updates, we add a constant delay using `Delay` function.
+We call the delay constant **tick**.
 
       void run_input_capture_window(window& win, string& input_string)
       {
@@ -131,7 +129,7 @@ We call delay constant **tick**.
       }
     }
 
-5. Now define `move_square` function as follows:
+5. Now define the `move_square` function as follows:
 
         void move_square(Square& square)
         {
@@ -139,7 +137,7 @@ We call delay constant **tick**.
           square.y += square.v_y;
         }
 
-* Now we change this function to handle reflection of square when colliding with window borders.
+* Now we change this function to handle reflection of the square when colliding with borders of the window.
 
       void move_square(Square& square)
       {
@@ -150,7 +148,7 @@ We call delay constant **tick**.
         collide_with_vertical_border(square);
       }
 
-6. Next define `collide_with_horizontal_border` function as follows:
+6. Next define the `collide_with_horizontal_border` function as follows:
 
         void collide_with_horizontal_border(Square& square)
         {
@@ -158,7 +156,7 @@ We call delay constant **tick**.
             square.v_y = -square.v_y;
         }
 
-7. Now we define `collide_with_vertical_border` function as follows:
+7. Now we define the `collide_with_vertical_border` function as follows:
 
         void collide_with_vertical_border(Square& square)
         {
@@ -167,16 +165,16 @@ We call delay constant **tick**.
         }
 
 
-8. Next we define `process_rsdl_input` function:
+8. Next we define the `process_rsdl_input` function:
 
-* At first we have to poll for events in window:
+* At first, we have to poll for events in the window:
 
       Event event = win.pollForEvent();
 
-* Then we check if the event's type is _KEY_PRESS_ or not:
+* Then we check whether type of the event's type is _KEY_PRESS_ or not:
 
       if(e.type() == KEY_PRESS)
-* If a key has been pressed, depending on the pressed key, we have to add or remove a character from `input_string`:
+* If a key is pressed, depending on the pressed key, we have to add or remove a character from the `input_string`:
 
       if(event.pressedKey() == BACK_SPACE)
         erase_last_char(input_string);
@@ -196,7 +194,7 @@ We call delay constant **tick**.
            input_string+= c;
         }
 
-10. `erase_last_char` define as follows:
+10. Define `erase_last_char` as follows:
 
         void erase_last_char(string& input_string)
         {
@@ -204,7 +202,7 @@ We call delay constant **tick**.
               input_string.erase(input_string.size() - 1);
         }
 
-11. Then we implement `draw_string` function:
+11. Then we implement the `draw_string` function:
 
         void draw_string(window& win, string text)
         {
@@ -218,7 +216,7 @@ We call delay constant **tick**.
           return "  Your name: " + input_string;
         }
 
-13. Finally define `draw_dynamic_background` to draw background image and the square in window:
+13. Finally define `draw_dynamic_background` to draw the background image and a square in the window:
 
         void draw_dynamic_background(window& win, Square square)
         {
